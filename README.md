@@ -39,6 +39,7 @@ npx skills add Sandu1213/app-competitor-research -g -y
 
 ```bash
 git clone https://github.com/Sandu1213/app-competitor-research.git ~/src/app-competitor-research
+mkdir -p ~/.claude/skills ~/.agents/skills
 
 # Claude Code
 ln -s ~/src/app-competitor-research/skills/app-competitor-research ~/.claude/skills/app-competitor-research
@@ -94,7 +95,7 @@ npx skills remove app-competitor-research -g -y
 手动安装的：
 
 ```bash
-rm ~/.claude/skills/app-competitor-research ~/.agents/skills/app-competitor-research   # 删除软链接
+rm -f ~/.claude/skills/app-competitor-research ~/.agents/skills/app-competitor-research   # 删除软链接
 rm -rf ~/src/app-competitor-research                                                 # 删除源码
 ```
 
