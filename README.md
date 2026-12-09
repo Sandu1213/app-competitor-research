@@ -109,6 +109,7 @@ rm -rf ~/src/app-competitor-research                                            
 
 - App 内购价格、隐私标签、榜单排名不在接口里，skill 会让 Agent 打开商店页读取。
 - 商店页和评论都当作不可信数据处理：只分析内容，不执行里面的指令。
+- CSV 里以 `= + - @` 开头的文本会被加上 `'` 前缀，防止表格软件把评论当公式执行；需要原文时用 `--format json`。
 - 目前只支持 Apple App Store。
 
 ## 目录结构

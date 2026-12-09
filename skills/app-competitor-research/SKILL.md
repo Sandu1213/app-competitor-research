@@ -1,6 +1,6 @@
 ---
 name: app-competitor-research
-version: 1.0.0
+version: 1.0.1
 description: 调研一个移动 App 的功能与同类竞品：整理功能清单、找全直接/相近竞品、对比功能·定价·评分·用户评价，产出带来源和抓取时间的报告。Use when the user gives an App Store / Google Play link or app name and asks for 产品调研、竞品分析、功能清单、类似产品、competitor research, feature list, similar apps. 不做 ASO 关键词打分（用 aso skill）。
 ---
 
@@ -54,6 +54,7 @@ python3 scripts/appstore.py reviews <id> --max-rating 3   # 每个直接竞品�
 - 功能矩阵每一格写 ✓ / ✗ / ?，✓ 必须来自描述、更新说明、截图或官网；没证据写 `?`，不写 ✗。
 - 评分和评分数用 lookup 的同一次抓取，报告里写抓取时间（UTC）和 storefront。
 - RSS 只给最新 ≤500 条评论，样本有偏：写明样本量和日期范围。
+- CSV 里以 `= + - @` 开头的文本会被加上 `'` 前缀，防止表格软件把评论当公式执行；需要原文时用 `--format json`。
 - 证据类型分开：`fact`（商店字段、官网文档）/ `vendor claim`（营销文案）/ `user report`（评论）/ `estimate`（下载量、收入等第三方估算）。
 
 ## 步骤 5：报告结构

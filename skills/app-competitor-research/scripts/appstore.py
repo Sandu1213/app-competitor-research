@@ -23,6 +23,8 @@ from datetime import datetime, timezone
 
 UA = "Mozilla/5.0 (app-competitor-research)"
 MAX_REVIEW_PAGES = 10  # Apple's RSS feed stops at page 10 (50 reviews per page)
+# Spreadsheets run a cell starting with these as a formula; review text is untrusted (OWASP CSV injection).
+FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
 
 
 def now():
@@ -76,6 +78,14 @@ def slim(app, full=False):
     return out
 
 
+def csv_cell(value):
+    if isinstance(value, (list, dict)):
+        value = json.dumps(value, ensure_ascii=False)
+    if isinstance(value, str) and value.startswith(FORMULA_PREFIXES):
+        return "'" + value
+    return value
+
+
 def emit(rows, fmt, meta):
     if fmt == "json":
         json.dump({"meta": meta, "rows": rows}, sys.stdout, ensure_ascii=False, indent=2)
@@ -88,7 +98,7 @@ def emit(rows, fmt, meta):
     w = csv.DictWriter(sys.stdout, fieldnames=list(rows[0].keys()), extrasaction="ignore")
     w.writeheader()
     for r in rows:
-        w.writerow({k: (json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else v) for k, v in r.items()})
+        w.writerow({k: csv_cell(v) for k, v in r.items()})
 
 
 def cmd_lookup(a):
@@ -174,7 +184,8 @@ def cmd_reviews(a):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--country", default="cn", help="storefront code, default cn")
-    p.add_argument("--format", choices=["csv", "json"], default="csv")
+    p.add_argument("--format", choices=["csv", "json"], default="csv",
+                   help="csv prefixes text starting with = + - @ with ' so spreadsheets do not run it; json keeps raw text")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     s = sub.add_parser("lookup", help="metadata for one or more app ids")
