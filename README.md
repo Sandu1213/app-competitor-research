@@ -30,11 +30,10 @@ Agent 会执行：
 npx skills add Sandu1213/app-competitor-research -g -y
 ```
 
-- `-g`：装到用户目录，所有项目都能用。去掉 `-g` 就只装到当前项目。
+- `-g`：装到用户目录 `~/.agents/skills/app-competitor-research`，Codex 等 Agent 直接读取，Claude Code 通过 `~/.claude/skills` 下的软链接读取。去掉 `-g` 就只装到当前项目。
 - 只装给某一个 Agent：加 `-a claude-code` 或 `-a codex`。
 - 需要 Node.js（用来跑 `npx`）。
-
-装好后**新开一个会话**，Agent 才会加载这个 skill。
+- 如果之前手动装过同名目录或软链接，先删掉再执行，避免两份并存。
 
 ### 方式二：手动安装（不需要 Node.js）
 
